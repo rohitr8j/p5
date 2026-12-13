@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BAWAAL® — The Desi Banta · Artisanal Indian Soda Since 1954</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Teko:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Full-Viewport Vermilion Preloader -->
+    <div class="b-loader" id="preloader" aria-label="Loading Bawaal">
+      <div class="b-loader__inner">
+        <div class="b-loader__seal">
+          <svg viewBox="0 0 120 120" class="b-loader__ring" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 8" />
+            <circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="1" />
+          </svg>
+          <span class="b-loader__hindi">बवाल</span>
+        </div>
+        <div class="b-loader__wordmark">Bawaal<sup>®</sup></div>
+        <div class="b-loader__bar">
+          <div class="b-loader__fill" id="loaderFill"></div>
+        </div>
+        <div class="b-loader__status" id="loaderStatus">CHILLING THE GLASS · 0%</div>
+      </div>
+    </div>
+
+    <!-- Vertical Right-Edge Scroll Progress Indicator -->
+    <div class="c-scroll-progress" aria-hidden="true">
+      <div class="c-scroll-progress__bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- Fixed Minimal 3-Slot Header -->
+    <header class="b-header is-light" id="siteHeader">
+      <div class="b-header__left">
+        <a
+          href="#contact"
+          class="b-header__social"
+          aria-label="Follow Bawaal on Instagram"
+          title="@bawaalfizz"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <span class="b-header__hindi-tag">देसी बवाल</span>
+      </div>
+
+      <a href="#hero" class="b-header__logo" aria-label="Bawaal Home">
+        <span class="c-wordmark">Bawaal<sup>®</sup></span>
+      </a>
+
+      <div class="b-header__right">
+        <button
+          class="b-header__menu-btn"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Fullscreen Cream Menu Drawer -->
+    <nav class="b-drawer" id="menuDrawer" aria-hidden="true">
+      <div class="b-drawer__bubbles" aria-hidden="true">
+        <span class="bubble bubble--red" style="width: 110px; height: 110px; top: 18%; left: 12%"></span>
+        <span class="bubble bubble--red" style="width: 68px; height: 68px; top: 44%; right: 16%"></span>
+        <span class="bubble bubble--red" style="width: 140px; height: 140px; bottom: 16%; left: 22%"></span>
+        <span class="bubble bubble--red" style="width: 48px; height: 48px; top: 28%; right: 32%"></span>
+      </div>
+
+      <div class="b-drawer__top">
+        <span class="c-wordmark c-wordmark--red">Bawaal<sup>®</sup></span>
+        <span class="b-drawer__sub">EST. 1954 · OLD DELHI &amp; BOMBAY</span>
+      </div>
+
+      <ul class="b-drawer__links">
+        <li>
+          <a href="#drinks" class="b-drawer__link" data-close-drawer>
+            <span>MY DRINKS</span>
+            <small>मेरे पेय</small>
+          </a>
+        </li>
+        <li>
+          <a href="#story" class="b-drawer__link" data-close-drawer>
+            <span>THE CRAFT</span>
+            <small>असली स्वाद</small>
+          </a>
+        </li>
+        <li>
+          <a href="#manifesto" class="b-drawer__link" data-close-drawer>
+            <span>OUR STORY</span>
+            <small>हमारी कहानी</small>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="b-drawer__link" data-close-drawer>
+            <span>CONTACT</span>
+            <small>नमस्ते कहें</small>
+          </a>
+        </li>
+      </ul>
+
+      <button class="b-drawer__close" id="menuClose" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Global JS-Driven Bubbles Overlay (mirrors La Revoltosa .b-bubbles) -->
+    <div class="b-bubbles is-light" id="bubblesField" aria-hidden="true"></div>
+
+    <!-- Fixed 3D Bottle Canvas (Choreographed across Hero, Manifesto & Storytelling) -->
+    <div class="c-storytelling__canvas-wrap" id="bottleCanvasWrap">
+      <canvas id="bottleCanvas" class="c-storytelling__canvas"></canvas>
+    </div>
+
+    <main>
+      <!-- STORYTELLING WRAPPER (Controls 3D Bottle Scroll Progress 0..1) -->
+      <div class="c-storytelling" id="storytellingTrack">
+        <!-- SECTION 1: HERO -->
+        <section class="s-hero" id="hero" data-header-theme="light">
+          <div class="s-hero__badge">
+            <span class="s-hero__badge-dot"></span>
+            <span>EST. 1954 · OLD DELHI TO BOMBAY · देसी बंटा</span>
+          </div>
+
+          <div class="s-hero__lockup">
+            <h1 class="s-hero__title">
+              <span class="s-hero__line s-hero__line--primary">THE DESI</span>
+              <span class="s-hero__line s-hero__line--secondary">BANTA</span>
+            </h1>
+          </div>
+
+          <!-- Interactive 3D Bottle Flavor Switcher -->
+          <div class="s-hero__controls">
+            <div class="c-flavor-pills" role="group" aria-label="Switch 3D bottle flavor">
+              <span class="c-flavor-pills__label">TASTE THE 3D BOTTLE:</span>
+              <button class="c-flavor-pill is-active" data-flavor-switch="nimbu">
+                <span class="c-flavor-pill__swatch" style="background: #7fff00"></span>
+                Nimbu Banta
+              </button>
+              <button class="c-flavor-pill" data-flavor-switch="kalakhatta">
+                <span class="c-flavor-pill__swatch" style="background: #62176b"></span>
+                Kala Khatta
+              </button>
+              <button class="c-flavor-pill" data-flavor-switch="kokum">
+                <span class="c-flavor-pill__swatch" style="background: #b81d24"></span>
+                Kokum Cola
+              </button>
+            </div>
+
+            <a href="#manifesto" class="s-hero__scroll-hint">
+              <span>SCROLL</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </a>
+          </div>
+        </section>
+
+        <!-- SECTION 2: MANIFESTO -->
+        <section class="s-manifesto" id="manifesto" data-header-theme="light">
+          <div class="s-manifesto__inner">
+            <p class="s-manifesto__eyebrow">सत्तर साल का असली बवाल · 70 YEARS OF PURE FIZZ</p>
+            <h2 class="s-manifesto__copy" id="manifestoCopy">
+              SEVENTY YEARS <em>IN</em> THE SAME CUTTING GLASSES, <em>ON</em> THE SAME CHAI CORNERS. SOME THINGS NEVER GO OUT <em>OF</em> STYLE BECAUSE THEY WERE NEVER <em>A</em> TREND.
+            </h2>
+            <div class="s-manifesto__cta">
+              <a href="#drinks" class="c-button c-button--outline-light">
+                DISCOVER MY DRINKS
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: PINNED DEEP INDIGO STORYTELLING -->
+        <section class="s-story" id="story" data-header-theme="indigo">
+          <div class="s-story__sticky">
+            <!-- Indian Two-Tone Vintage Line-Art Illustration: Woman in Royal Bengal Tiger Floatie -->
+            <div class="s-story__illustration" id="storyIllustration" aria-hidden="true">
+              <svg viewBox="0 0 340 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Decorative sunburst halo -->
+                <circle cx="170" cy="145" r="118" stroke="#7fff00" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.55" />
+                <!-- Stylized Indian Woman silhouette lounging -->
+                <path d="M148 92 C148 74, 178 74, 178 92 C178 108, 168 116, 163 118 C158 116, 148 108, 148 92 Z" stroke="#f4f2ea" stroke-width="2.6" fill="#11182c" />
+                <!-- Flowing braid & jasmine gajra -->
+                <path d="M148 90 C134 95, 126 112, 134 128 C122 134, 122 148, 134 152" stroke="#f4f2ea" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="144" cy="86" r="4" fill="#7fff00" />
+                <circle cx="139" cy="92" r="3.5" fill="#f4f2ea" />
+                <!-- Bindi & Retro Sunglasses -->
+                <circle cx="163" cy="88" r="2.2" fill="#7fff00" />
+                <path d="M152 94 H161 V100 H152 Z M165 94 H174 V100 H165 Z M161 96 H165" stroke="#7fff00" stroke-width="2.2" fill="#7fff00" />
+                <!-- Arms holding a chilled glass bottle -->
+                <path d="M150 124 C132 136, 114 146, 98 136" stroke="#f4f2ea" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M176 124 C194 134, 212 132, 224 116" stroke="#f4f2ea" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Tiny fizz bottle in raised hand -->
+                <rect x="220" y="88" width="12" height="28" rx="4" transform="rotate(18 220 88)" stroke="#7fff00" stroke-width="2.4" fill="#f4f2ea" />
+                <circle cx="234" cy="74" r="4" stroke="#7fff00" stroke-width="1.8" />
+                <circle cx="242" cy="62" r="2.5" stroke="#f4f2ea" stroke-width="1.6" />
+                <!-- Playful Bengal Tiger Pool Floatie Ring -->
+                <ellipse cx="170" cy="196" rx="116" ry="54" stroke="#7fff00" stroke-width="3.2" fill="#11182c" />
+                <ellipse cx="170" cy="192" rx="64" ry="26" stroke="#7fff00" stroke-width="2.6" />
+                <!-- Tiger Stripes along the floatie -->
+                <path d="M90 176 L104 198 M112 164 L122 184 M228 164 L218 184 M250 176 L236 198 M142 230 L148 248 M198 230 L192 248" stroke="#7fff00" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Tiger Head on left prow of floatie -->
+                <path d="M52 178 C36 156, 46 128, 72 132 C94 134, 102 156, 90 176" stroke="#7fff00" stroke-width="3" fill="#11182c" />
+                <circle cx="52" cy="134" r="8" stroke="#7fff00" stroke-width="2.6" fill="#11182c" />
+                <circle cx="84" cy="134" r="8" stroke="#7fff00" stroke-width="2.6" fill="#11182c" />
+                <circle cx="60" cy="150" r="2.5" fill="#f4f2ea" />
+                <circle cx="76" cy="150" r="2.5" fill="#f4f2ea" />
+                <path d="M64 159 L68 163 L72 159" stroke="#7fff00" stroke-width="2.4" stroke-linecap="round" />
+                <!-- Playful curled tiger tail on right -->
+                <path d="M286 190 C312 182, 322 152, 304 140 C292 132, 282 146, 294 156" stroke="#7fff00" stroke-width="3" stroke-linecap="round" />
+                <!-- Ripples underneath -->
+                <path d="M62 264 Q116 254 170 264 T278 264" stroke="#f4f2ea" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                <path d="M96 280 Q136 272 176 280 T248 280" stroke="#7fff00" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+              </svg>
+            </div>
+
+            <!-- 3 Storytelling Beats -->
+            <div class="s-story__beats">
+              <article class="s-story__beat is-active" data-beat="0">
+                <span class="s-story__index">01 · दबंग शुरुआत</span>
+                <h3 class="s-story__heading">THE POP HEARD DOWN THE GALI</h3>
+                <p class="s-story__text">
+                  Before plastic caps and bland syrups, there was the unmistakable snap of a porcelain swing-top and an electric rush of icy bubbles.
+                </p>
+              </article>
+
+              <article class="s-story__beat" data-beat="1">
+                <span class="s-story__index">02 · असली मसाला</span>
+                <h3 class="s-story__heading">REAL INDIAN BOTANICALS</h3>
+                <p class="s-story__text">
+                  Ratnagiri kokum, Gondhoraj lime, Himalayan kala namak, and fire-roasted Nagauri jeera—cold-infused and bottled without shortcuts.
+                </p>
+              </article>
+
+              <article class="s-story__beat" data-beat="2">
+                <span class="s-story__index">03 · कांच की बोतल</span>
+                <h3 class="s-story__heading">HEAVY GLASS, ZERO APOLOGIES</h3>
+                <p class="s-story__text">
+                  Thick returnable glass keeps carbonation razor-sharp until the very last sip—crafted for late-night addas, rooftops, and long summers.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Animated Organic Cream Wave Divider into Product Showcase -->
+          <div class="c-wave-divider" aria-hidden="true">
+            <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+              <path
+                class="c-wave-divider__back"
+                d="M0,74 C240,148 480,10 720,74 C960,138 1200,24 1440,86 L1440,160 L0,160 Z"
+              />
+              <path
+                class="c-wave-divider__front"
+                d="M0,96 C260,24 520,152 780,82 C1040,12 1260,126 1440,68 L1440,160 L0,160 Z"
+              />
+            </svg>
+          </div>
+        </section>
+      </div>
+
+      <!-- SECTION 4: PRODUCT SHOWCASE ("MY DRINKS") -->
+      <section class="s-products" id="drinks" data-header-theme="red">
+        <div class="s-products__bubbles" aria-hidden="true">
+          <span class="bubble bubble--red" style="width: 72px; height: 72px; top: 8%; left: 6%"></span>
+          <span class="bubble bubble--red" style="width: 38px; height: 38px; top: 18%; right: 9%"></span>
+          <span class="bubble bubble--red" style="width: 96px; height: 96px; top: 46%; right: 4%"></span>
+          <span class="bubble bubble--red" style="width: 54px; height: 54px; bottom: 18%; left: 5%"></span>
+        </div>
+
+        <div class="s-products__header">
+          <span class="s-products__kicker">मेरे पेय · SIGNATURE COLLECTION</span>
+          <h2 class="s-products__title">MY DRINKS</h2>
+          <p class="s-products__subtitle">
+            Some days sharper with lime, some days sweeter with jamun. But the desi soul is always the same.
+          </p>
+        </div>
+
+        <div class="s-products__grid">
+          <!-- Card 1: Nimbu Banta -->
+          <article
+            class="c-product-card"
+            data-flavor-card="nimbu"
+            style="--card-bg: #7fff00; --card-fg: #111510"
+          >
+            <div class="c-product-card__top">
+              <span class="c-product-card__num">01</span>
+              <span class="c-product-card__hindi">नींबू बंटा</span>
+            </div>
+            <div class="c-product-card__media">
+              <img
+                class="c-product-card__img"
+                data-bottle-img="nimbu"
+                alt="Bawaal Nimbu Banta glass bottle"
+              />
+            </div>
+            <div class="c-product-card__footer">
+              <h3 class="c-product-card__name">NIMBU BANTA</h3>
+              <p class="c-product-card__notes">Gondhoraj Lime · Kala Namak · Mint</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Kala Khatta -->
+          <article
+            class="c-product-card"
+            data-flavor-card="kalakhatta"
+            style="--card-bg: #5b1e5d; --card-fg: #f4f2ea"
+          >
+            <div class="c-product-card__top">
+              <span class="c-product-card__num">02</span>
+              <span class="c-product-card__hindi">काला खट्टा</span>
+            </div>
+            <div class="c-product-card__media">
+              <img
+                class="c-product-card__img"
+                data-bottle-img="kalakhatta"
+                alt="Bawaal Kala Khatta glass bottle"
+              />
+            </div>
+            <div class="c-product-card__footer">
+              <h3 class="c-product-card__name">KALA KHATTA</h3>
+              <p class="c-product-card__notes">Wild Jamun · Tamarind · Chaat Spice</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Kokum Masala Cola -->
+          <article
+            class="c-product-card"
+            data-flavor-card="kokum"
+            style="--card-bg: #b81d24; --card-fg: #f4f2ea"
+          >
+            <div class="c-product-card__top">
+              <span class="c-product-card__num">03</span>
+              <span class="c-product-card__hindi">कोकम मसाला</span>
+            </div>
+            <div class="c-product-card__media">
+              <img
+                class="c-product-card__img"
+                data-bottle-img="kokum"
+                alt="Bawaal Kokum Masala Cola glass bottle"
+              />
+            </div>
+            <div class="c-product-card__footer">
+              <h3 class="c-product-card__name">KOKUM COLA</h3>
+              <p class="c-product-card__notes">Konkan Kokum · Ginger · Spiced Cola</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="s-products__cta">
+          <button class="c-button c-button--outline-red" id="openAllFlavorsBtn">
+            SEE ALL 6 FLAVORS
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 4.5: PINNED ZOOMING PHONE STORIES ("MY PEOPLE") -->
+      <section class="s-phone" id="people" data-header-theme="light">
+        <div class="s-phone__sticky">
+          <div class="s-phone__grid">
+            <!-- Left Column: Manifesto Copy + Button + Interactive Tab Selector -->
+            <div class="s-phone__left">
+              <span class="s-phone__eyebrow">मेरे लोग · THE BAWAAL CREW</span>
+              <h2 class="s-phone__copy">
+                AS YOU CAN SEE, I'M NOT <em>MUCH</em> OF A HOMEBODY. I'M <em>MORE</em> INTO ROOFTOP ADDAS, CHAAT NIGHTS, GOOD COMPANY <em>AND</em> SOMETHING TO CHEERS WITH.
+              </h2>
+              <div class="s-phone__actions">
+                <a href="#contact" class="c-button c-button--outline-light">
+                  MY PEOPLE
+                </a>
+                <div class="s-phone__tab-dots" role="tablist" aria-label="Phone story tabs">
+                  <button type="button" class="s-phone__tab-btn is-active" data-story-jump="0">01 ADDAS</button>
+                  <button type="button" class="s-phone__tab-btn" data-story-jump="1">02 CHAAT</button>
+                  <button type="button" class="s-phone__tab-btn" data-story-jump="2">03 GOA</button>
+                  <button type="button" class="s-phone__tab-btn" data-story-jump="3">04 MONSOON</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Illustrated Character + Zooming Phone with 4 Opening Story Tabs -->
+            <div class="s-phone__stage">
+              <!-- Background Character Illustration (Woman in sunglasses & floatie) -->
+              <svg
+                class="s-phone__character"
+                viewBox="0 0 420 420"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <!-- Wavy Hair & Head Silhouette -->
+                <path
+                  d="M205 162 C210 112, 265 86, 326 102 C378 116, 404 164, 396 226 C388 268, 358 286, 324 282"
+                  fill="#f4f2ea"
+                  stroke="#111510"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <!-- Hair Waves -->
+                <path
+                  d="M236 122 C252 138, 276 144, 304 134 M254 108 C278 126, 314 132, 348 124 M324 146 C346 164, 368 184, 378 214"
+                  stroke="#111510"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <!-- Face -->
+                <path
+                  d="M226 186 C226 154, 294 150, 308 186 C318 216, 300 250, 272 254 C244 258, 226 226, 226 186 Z"
+                  fill="#f4f2ea"
+                  stroke="#111510"
+                  stroke-width="4"
+                />
+                <!-- Bindi -->
+                <circle cx="268" cy="172" r="4" fill="#111510" />
+                <!-- Bold Retro Sunglasses -->
+                <path
+                  d="M228 182 H262 V202 C262 210, 254 214, 245 214 C234 214, 228 208, 228 200 Z"
+                  fill="#111510"
+                />
+                <path
+                  d="M272 182 H308 V200 C308 208, 302 214, 291 214 C280 214, 272 210, 272 202 Z"
+                  fill="#111510"
+                />
+                <line x1="262" y1="188" x2="272" y2="188" stroke="#111510" stroke-width="4" />
+                <!-- Sunglasses Glint -->
+                <path d="M238 186 L248 208 M282 186 L292 208" stroke="#7fff00" stroke-width="4" stroke-linecap="round" />
+                <!-- Jhumka Earring -->
+                <path d="M312 222 L304 238 H320 Z" fill="#7fff00" stroke="#111510" stroke-width="2.5" />
+                <!-- Playful Whistle / Sip Lips -->
+                <ellipse cx="266" cy="232" rx="8" ry="6" fill="#7fff00" stroke="#111510" stroke-width="3" />
+                <!-- Shoulders & Tank Top -->
+                <path
+                  d="M196 368 C200 296, 232 266, 274 266 C322 266, 368 298, 384 378"
+                  fill="#f4f2ea"
+                  stroke="#111510"
+                  stroke-width="4"
+                />
+                <!-- Striped Pool Floatie Rim at Bottom -->
+                <path
+                  d="M118 398 C154 342, 236 330, 314 344 C360 352, 392 374, 412 406"
+                  fill="#f4f2ea"
+                  stroke="#111510"
+                  stroke-width="4.5"
+                />
+                <path
+                  d="M174 358 L194 398 M234 342 L248 396 M298 344 L306 398 M352 358 L354 402"
+                  stroke="#111510"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <!-- Water Splash Arcs -->
+                <path
+                  d="M78 342 C96 318, 120 302, 148 296 M94 374 C114 354, 136 340, 162 334"
+                  stroke="#f4f2ea"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <!-- Zooming White Phone Mockup (scrubbed by GSAP ScrollTrigger) -->
+              <div class="c-phone-device" id="phoneDevice">
+                <!-- Stylized Illustrated Gripping Fingers on Left Edge -->
+                <div class="c-phone-device__fingers" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <!-- Phone Screen -->
+                <div class="c-phone-device__screen" id="phoneScreen">
+                  <!-- Top Story Progress Tabs (4 Tabs) -->
+                  <div class="c-phone-tabs" aria-hidden="true">
+                    <div class="c-phone-tabs__bar"><span data-story-fill="0"></span></div>
+                    <div class="c-phone-tabs__bar"><span data-story-fill="1"></span></div>
+                    <div class="c-phone-tabs__bar"><span data-story-fill="2"></span></div>
+                    <div class="c-phone-tabs__bar"><span data-story-fill="3"></span></div>
+                  </div>
+
+                  <!-- Story Header Avatar -->
+                  <div class="c-phone-header">
+                    <div class="c-phone-header__avatar">ब</div>
+                    <div class="c-phone-header__meta">
+                      <strong>bawaalfizz</strong>
+                      <span id="phoneStoryTime">2h · Mumbai</span>
+                    </div>
+                  </div>
+
+                  <!-- 4 Opening Story Tab Panels -->
+                  <div class="c-phone-slides">
+                    <!-- Slide 1: Rooftop Addas -->
+                    <article class="c-phone-slide is-active" data-story-slide="0" style="--slide-bg: linear-gradient(160deg, #1b1124 0%, #3a1945 48%, #0e0c14 100%)">
+                      <div class="c-phone-slide__visual">
+                        <div class="c-story-art c-story-art--cards">
+                          <span class="c-story-card">♠ A</span>
+                          <span class="c-story-card c-story-card--tilt">♥ K</span>
+                          <div class="c-story-glass">
+                            <span class="c-story-glass__fizz"></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="c-phone-slide__caption">
+                        <span class="c-phone-slide__tag">TAB 01 · BOMBAY</span>
+                        <h3>ROOFTOP ADDAS &amp; TEEN PATTI</h3>
+                        <p>Chilled cutting glasses, cards on the table &amp; Marine Drive breeze.</p>
+                      </div>
+                    </article>
+
+                    <!-- Slide 2: Old Delhi Chaat -->
+                    <article class="c-phone-slide" data-story-slide="1" style="--slide-bg: linear-gradient(160deg, #1f1406 0%, #4d2c08 46%, #140f08 100%)">
+                      <div class="c-phone-slide__visual">
+                        <div class="c-story-art c-story-art--chaat">
+                          <div class="c-story-neon">चाट + बंटा</div>
+                          <div class="c-story-lime-burst"></div>
+                        </div>
+                      </div>
+                      <div class="c-phone-slide__caption">
+                        <span class="c-phone-slide__tag">TAB 02 · OLD DELHI</span>
+                        <h3>MIDNIGHT CHAAT &amp; NIMBU POP</h3>
+                        <p>Extra kala namak, roasted jeera &amp; the loudest fizz in Chandni Chowk.</p>
+                      </div>
+                    </article>
+
+                    <!-- Slide 3: Goa Sundowners -->
+                    <article class="c-phone-slide" data-story-slide="2" style="--slide-bg: linear-gradient(160deg, #0c2620 0%, #154d38 48%, #0a1412 100%)">
+                      <div class="c-phone-slide__visual">
+                        <div class="c-story-art c-story-art--goa">
+                          <div class="c-story-sun"></div>
+                          <div class="c-story-wave"></div>
+                        </div>
+                      </div>
+                      <div class="c-phone-slide__caption">
+                        <span class="c-phone-slide__tag">TAB 03 · ANJUNA, GOA</span>
+                        <h3>SHACK SUNDOWNERS WITH KOKUM</h3>
+                        <p>Konkan kokum fizz over crushed ice while the tide rolls in.</p>
+                      </div>
+                    </article>
+
+                    <!-- Slide 4: Monsoon Toasts -->
+                    <article class="c-phone-slide" data-story-slide="3" style="--slide-bg: linear-gradient(160deg, #0d1629 0%, #1d2f52 50%, #090d17 100%)">
+                      <div class="c-phone-slide__visual">
+                        <div class="c-story-art c-story-art--monsoon">
+                          <div class="c-story-toast">CHEEEEEERS!</div>
+                          <div class="c-story-rain"></div>
+                        </div>
+                      </div>
+                      <div class="c-phone-slide__caption">
+                        <span class="c-phone-slide__tag">TAB 04 · MONSOON</span>
+                        <h3>CHAI-CORNER TOASTS IN THE RAIN</h3>
+                        <p>Some things never go out of style—raise a glass of pure desi bawaal.</p>
+                      </div>
+                    </article>
+                  </div>
+
+                  <!-- Clickable Left/Right Story Tap Zones -->
+                  <button type="button" class="c-phone-tap c-phone-tap--prev" id="phonePrevBtn" aria-label="Previous story tab"></button>
+                  <button type="button" class="c-phone-tap c-phone-tap--next" id="phoneNextBtn" aria-label="Next story tab"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: ILLUSTRATED MARQUEE -->
+      <section class="s-marquee" aria-label="Full On Fizz Marquee" data-header-theme="red">
+        <div class="c-marquee">
+          <div class="c-marquee__track">
+            <div class="c-marquee__group">
+              <span class="c-marquee__text">FULL ON, FIZZ</span>
+              <svg class="c-marquee__art" viewBox="0 0 110 80" fill="none" aria-hidden="true">
+                <ellipse cx="55" cy="52" rx="40" ry="18" stroke="#7fff00" stroke-width="2.4" />
+                <ellipse cx="55" cy="50" rx="20" ry="8" stroke="#7fff00" stroke-width="2" />
+                <circle cx="55" cy="24" r="10" stroke="#7fff00" stroke-width="2.4" />
+                <circle cx="55" cy="22" r="2" fill="#7fff00" />
+                <path d="M22 46 C14 34, 24 24, 34 32 M88 48 C98 44, 102 32, 92 28" stroke="#7fff00" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <span class="c-marquee__text c-marquee__text--soft">DESI, BAWAAL</span>
+              <svg class="c-marquee__art" viewBox="0 0 90 80" fill="none" aria-hidden="true">
+                <!-- Lotus icon -->
+                <path d="M45 12 C56 28, 56 48, 45 58 C34 48, 34 28, 45 12 Z" stroke="#7fff00" stroke-width="2.4" />
+                <path d="M45 58 C26 48, 20 34, 24 22 C34 28, 40 42, 45 58 Z" stroke="#7fff00" stroke-width="2.4" />
+                <path d="M45 58 C64 48, 70 34, 66 22 C56 28, 50 42, 45 58 Z" stroke="#7fff00" stroke-width="2.4" />
+                <line x1="16" y1="66" x2="74" y2="66" stroke="#7fff00" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <!-- Duplicate group for seamless loop -->
+            <div class="c-marquee__group" aria-hidden="true">
+              <span class="c-marquee__text">FULL ON, FIZZ</span>
+              <svg class="c-marquee__art" viewBox="0 0 110 80" fill="none">
+                <ellipse cx="55" cy="52" rx="40" ry="18" stroke="#7fff00" stroke-width="2.4" />
+                <ellipse cx="55" cy="50" rx="20" ry="8" stroke="#7fff00" stroke-width="2" />
+                <circle cx="55" cy="24" r="10" stroke="#7fff00" stroke-width="2.4" />
+                <circle cx="55" cy="22" r="2" fill="#7fff00" />
+                <path d="M22 46 C14 34, 24 24, 34 32 M88 48 C98 44, 102 32, 92 28" stroke="#7fff00" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <span class="c-marquee__text c-marquee__text--soft">DESI, BAWAAL</span>
+              <svg class="c-marquee__art" viewBox="0 0 90 80" fill="none">
+                <path d="M45 12 C56 28, 56 48, 45 58 C34 48, 34 28, 45 12 Z" stroke="#7fff00" stroke-width="2.4" />
+                <path d="M45 58 C26 48, 20 34, 24 22 C34 28, 40 42, 45 58 Z" stroke="#7fff00" stroke-width="2.4" />
+                <path d="M45 58 C64 48, 70 34, 66 22 C56 28, 50 42, 45 58 Z" stroke="#7fff00" stroke-width="2.4" />
+                <line x1="16" y1="66" x2="74" y2="66" stroke="#7fff00" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: MULTI-STEP CONTACT FORM -->
+      <section class="s-contact" id="contact" data-header-theme="red">
+        <div class="s-contact__inner">
+          <div class="s-contact__heading-wrap">
+            <span class="bubble bubble--red s-contact__title-bubble" aria-hidden="true"></span>
+            <h2 class="s-contact__title">WHAT BRINGS YOU HERE?</h2>
+          </div>
+          <p class="s-contact__subtitle">
+            Tell me what you need and we'll figure out how to stir things up, yaar.
+          </p>
+
+          <!-- Multi-Step Form -->
+          <form class="c-form" id="contactForm" novalidate>
+            <!-- Step 1 -->
+            <div class="c-form__step is-active" data-form-step="1">
+              <div class="c-form__row">
+                <label class="sr-only" for="contactIntent">Choose your reason</label>
+                <div class="c-form__select-wrap">
+                  <select id="contactIntent" name="intent" class="c-form__select">
+                    <option value="namaste">I want to say Namaste</option>
+                    <option value="stockist">I want to stock Bawaal at my café or bar</option>
+                    <option value="collab">I want to collaborate on a pop-up or festival</option>
+                  </select>
+                </div>
+                <button type="button" class="c-form__next-btn" id="formNextBtn" aria-label="Continue to next step">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="c-form__step" data-form-step="2">
+              <div class="c-form__fields">
+                <input type="text" name="name" id="contactName" class="c-form__input" placeholder="Your name" required />
+                <input type="email" name="email" id="contactEmail" class="c-form__input" placeholder="Your email" required />
+                <input type="text" name="city" id="contactCity" class="c-form__input" placeholder="City (e.g. Mumbai, Delhi, Bengaluru)" />
+                <textarea name="message" id="contactMessage" class="c-form__input c-form__textarea" rows="2" placeholder="Tell us what you're brewing..."></textarea>
+              </div>
+              <div class="c-form__actions">
+                <button type="button" class="c-form__back-btn" id="formBackBtn">← BACK</button>
+                <button type="submit" class="c-button c-button--solid-red">SEND MESSAGE</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div class="c-form__step" data-form-step="3">
+              <div class="c-form__success">
+                <span class="c-form__success-hindi">शुक्रिया!</span>
+                <h3>MESSAGE RECEIVED WITH FULL FIZZ.</h3>
+                <p>Our Bombay &amp; Delhi team will get back to you faster than a popped banta cap.</p>
+                <button type="button" class="c-button c-button--outline-red" id="formResetBtn">SEND ANOTHER</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Bottom-Right Red Vintage Line-Art Illustration (Indian resting figure with Royal Bengal Tiger) -->
+        <div class="s-contact__illustration" aria-hidden="true">
+          <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ground & Cushion -->
+            <path d="M26 248 H398" stroke="#7fff00" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Resting Royal Bengal Tiger -->
+            <path d="M90 248 C82 214, 108 188, 152 188 C196 188, 224 198, 266 196 C308 194, 344 210, 356 248" stroke="#7fff00" stroke-width="2.8" stroke-linecap="round" />
+            <!-- Tiger Head resting playfully -->
+            <path d="M92 210 C64 206, 54 176, 74 162 C94 148, 122 162, 122 188" stroke="#7fff00" stroke-width="2.8" />
+            <circle cx="72" cy="158" r="8" stroke="#7fff00" stroke-width="2.4" />
+            <circle cx="106" cy="156" r="8" stroke="#7fff00" stroke-width="2.4" />
+            <path d="M78 178 Q84 174 90 178 M94 178 Q100 174 106 178" stroke="#7fff00" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M88 188 L92 192 L96 188" stroke="#7fff00" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Tiger Stripes -->
+            <path d="M148 188 L156 218 M174 188 L180 222 M204 192 L208 224 M236 196 L236 226 M272 198 L266 228 M304 206 L296 232" stroke="#7fff00" stroke-width="3" stroke-linecap="round" />
+            <!-- Curled Tiger Tail -->
+            <path d="M352 232 C384 226, 396 194, 376 178 C362 168, 352 184, 366 194" stroke="#7fff00" stroke-width="2.6" stroke-linecap="round" />
+            <!-- Reclining Woman leaning back against tiger with Bawaal bottle -->
+            <circle cx="236" cy="128" r="18" stroke="#7fff00" stroke-width="2.6" />
+            <circle cx="236" cy="124" r="2.2" fill="#7fff00" />
+            <!-- Flowing sari pallu & silhouette -->
+            <path d="M222 146 C198 164, 182 188, 174 202 M250 146 C272 162, 294 178, 314 194" stroke="#7fff00" stroke-width="2.6" stroke-linecap="round" />
+            <!-- Raised arm holding Bawaal glass bottle -->
+            <path d="M222 152 C202 140, 186 124, 178 104" stroke="#7fff00" stroke-width="2.6" stroke-linecap="round" />
+            <rect x="166" y="72" width="14" height="32" rx="4" transform="rotate(-14 166 72)" stroke="#7fff00" stroke-width="2.4" />
+            <!-- Floating fizz bubbles above bottle -->
+            <circle cx="164" cy="54" r="6" stroke="#7fff00" stroke-width="2" />
+            <circle cx="182" cy="40" r="9" stroke="#7fff00" stroke-width="2" />
+            <circle cx="154" cy="36" r="4" stroke="#7fff00" stroke-width="1.8" />
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <!-- SECTION 7: FOOTER (100vh Vermilion with Monumental Cropped Wordmark) -->
+    <footer class="b-footer" data-header-theme="light">
+      <div class="b-footer__top">
+        <div class="b-footer__col">
+          <h4>NAVIGATION</h4>
+          <ul>
+            <li><a href="#drinks">MY DRINKS</a></li>
+            <li><a href="#story">THE CRAFT</a></li>
+            <li><a href="#manifesto">OUR STORY</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+          </ul>
+        </div>
+
+        <div class="b-footer__col">
+          <h4>LEGAL &amp; CONTACT</h4>
+          <ul>
+            <li><a href="mailto:namaste@bawaalfizz.in">NAMASTE@BAWAALFIZZ.IN</a></li>
+            <li><span>OLD DELHI · BOMBAY · GOA</span></li>
+            <li><span>© 2026 BAWAAL BEVERAGES INDIA</span></li>
+            <li><span>CRAFTED WITH DESI FIZZ · बवाल</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="b-footer__wordmark-wrap" aria-hidden="true">
+        <div class="b-footer__wordmark">Bawaal<sup>®</sup></div>
+      </div>
+    </footer>
+
+    <!-- Flavor Detail & All-Flavors Modal -->
+    <div class="c-modal" id="flavorModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="c-modal__backdrop" data-close-modal></div>
+      <div class="c-modal__panel">
+        <button class="c-modal__close" data-close-modal aria-label="Close modal">×</button>
+        <div id="flavorModalContent"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
